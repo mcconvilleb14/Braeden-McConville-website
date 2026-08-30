@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Braeden P. McConville — Résumé</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:      #eee7d8;
+    --paper-line: #d9cfb8;
+    --ink:        #23241f;
+    --ink-soft:   #55534a;
+    --brass:      #9c6b2e;
+    --ledger-grn: #33473b;
+    --card:       #f7f2e6;
+    --rule:       #c9bb9c;
+    --max: 760px;
+  }
+
+  *{ box-sizing:border-box; }
+
+  html{ scroll-behavior:smooth; }
+
+  body{
+    margin:0;
+    background:var(--paper);
+    background-image:
+      repeating-linear-gradient(
+        transparent, transparent 37px, var(--paper-line) 38px
+      );
+    color:var(--ink);
+    font-family:'Inter', sans-serif;
+    line-height:1.55;
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    *{ animation:none !important; transition:none !important; }
+  }
+
+  .wrap{
+    max-width:var(--max);
+    margin:0 auto;
+    padding:56px 24px 90px;
+  }
+
+  /* ---------- Header / cover-memo ---------- */
+  .memo-head{
+    display:flex;
+    justify-content:space-between;
+    align-items:flex-start;
+    gap:20px;
+    border-bottom:2px solid var(--ink);
+    padding-bottom:18px;
+    opacity:0;
+    animation:riseIn .6s ease-out forwards;
+  }
+
+  .memo-kicker{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:12px;
+    letter-spacing:.14em;
+    text-transform:uppercase;
+    color:var(--ink-soft);
+    margin:0 0 10px;
+  }
+
+  h1{
+    font-family:'Fraunces', serif;
+    font-weight:600;
+    font-size:clamp(2rem, 5vw, 2.9rem);
+    line-height:1.05;
+    margin:0 0 8px;
+    letter-spacing:-0.01em;
+  }
+
+  .role-line{
+    font-size:1rem;
+    color:var(--ink-soft);
+    margin:0;
+  }
+
+  .seal{
+    flex:0 0 auto;
+    width:84px; height:84px;
+    border-radius:50%;
+    border:2px solid var(--brass);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    flex-direction:column;
+    text-align:center;
+    font-family:'IBM Plex Mono', monospace;
+    color:var(--brass);
+    transform:rotate(-8deg);
+    line-height:1.1;
+  }
+  .seal strong{ font-size:1.5rem; }
+  .seal span{ font-size:9px; letter-spacing:.08em; text-transform:uppercase; }
+
+  .contact-row{
+    display:flex;
+    flex-wrap:wrap;
+    gap:4px 18px;
+    margin-top:14px;
+    font-family:'IBM Plex Mono', monospace;
+    font-size:12.5px;
+    color:var(--ink-soft);
+  }
+  .contact-row a{ color:var(--ink-soft); text-decoration:none; border-bottom:1px dotted var(--rule); }
+  .contact-row a:hover, .contact-row a:focus-visible{ color:var(--brass); border-bottom-color:var(--brass); }
+
+  /* ---------- Ledger section headers ---------- */
+  section{
+    margin-top:46px;
+    opacity:0;
+    animation:riseIn .6s ease-out forwards;
+  }
+  section:nth-of-type(1){ animation-delay:.08s; }
+  section:nth-of-type(2){ animation-delay:.16s; }
+  section:nth-of-type(3){ animation-delay:.24s; }
+
+  .sec-head{
+    display:flex;
+    align-items:baseline;
+    gap:12px;
+    margin-bottom:18px;
+  }
+  .sec-code{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:12px;
+    font-weight:600;
+    color:var(--card);
+    background:var(--ledger-grn);
+    padding:3px 8px;
+    border-radius:2px;
+    letter-spacing:.06em;
+  }
+  .sec-head h2{
+    font-family:'Fraunces', serif;
+    font-size:1.35rem;
+    font-weight:600;
+    margin:0;
+  }
+  .sec-head::after{
+    content:"";
+    flex:1;
+    border-bottom:1px dashed var(--rule);
+    transform:translateY(-4px);
+  }
+
+  /* ---------- Ledger entry rows ---------- */
+  .entry{
+    display:grid;
+    grid-template-columns: 1fr auto;
+    column-gap:16px;
+    padding:16px 0;
+    border-bottom:1px solid var(--paper-line);
+  }
+  .entry:last-child{ border-bottom:none; }
+
+  .entry-org{
+    font-family:'Fraunces', serif;
+    font-weight:600;
+    font-size:1.05rem;
+    margin:0;
+  }
+  .entry-role{
+    font-size:.94rem;
+    color:var(--ink-soft);
+    margin:2px 0 8px;
+    font-style:italic;
+  }
+  .entry-loc{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:11.5px;
+    color:var(--ink-soft);
+    text-align:right;
+    white-space:nowrap;
+  }
+  .entry-date{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:11.5px;
+    color:var(--brass);
+    text-align:right;
+    white-space:nowrap;
+    font-weight:600;
+  }
+  ul.bullets{
+    margin:0;
+    padding-left:1.1em;
+    grid-column:1 / -1;
+  }
+  ul.bullets li{
+    margin:4px 0;
+    font-size:.95rem;
+    color:var(--ink);
+  }
+  ul.bullets li::marker{
+    color:var(--brass);
+  }
+
+  .gpa-tag{
+    display:inline-block;
+    font-family:'IBM Plex Mono', monospace;
+    font-size:11px;
+    font-weight:600;
+    color:var(--ledger-grn);
+    border:1px solid var(--ledger-grn);
+    border-radius:2px;
+    padding:1px 6px;
+    margin-left:8px;
+    transform:translateY(-1px);
+  }
+
+  /* ---------- Footer ---------- */
+  footer{
+    margin-top:60px;
+    padding-top:16px;
+    border-top:2px solid var(--ink);
+    font-family:'IBM Plex Mono', monospace;
+    font-size:11px;
+    color:var(--ink-soft);
+    display:flex;
+    justify-content:space-between;
+  }
+
+  @keyframes riseIn{
+    from{ opacity:0; transform:translateY(10px); }
+    to{ opacity:1; transform:translateY(0); }
+  }
+
+  @media (max-width:520px){
+    .entry{ grid-template-columns:1fr; }
+    .entry-loc, .entry-date{ text-align:left; }
+    .memo-head{ flex-direction:column-reverse; }
+  }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+
+  <div class="memo-head">
+    <div>
+      <p class="memo-kicker">Candidate File — Finance &amp; Business Analytics</p>
+      <h1>Braeden P. McConville</h1>
+      <p class="role-line">Rochester, New York</p>
+      <div class="contact-row">
+        <a href="mailto:mcconvilleb14@gmail.com">mcconvilleb14@gmail.com</a>
+        <span>(585) 490-4636</span>
+        <a href="https://www.linkedin.com/in/braeden-mcconville" target="_blank" rel="noopener">linkedin.com/in/braeden-mcconville</a>
+      </div>
+    </div>
+    <div class="seal">
+      <strong>3.73</strong>
+      <span>GPA</span>
+    </div>
+  </div>
+
+  <!-- EDUCATION -->
+  <section id="education">
+    <div class="sec-head">
+      <span class="sec-code">EDU</span>
+      <h2>Education</h2>
+    </div>
+
+    <div class="entry">
+      <div>
+        <p class="entry-org">University of Dayton<span class="gpa-tag">GPA 3.73</span></p>
+        <p class="entry-role">B.S. in Business Administration — Finance &amp; Business Analytics</p>
+      </div>
+      <div>
+        <p class="entry-loc">Dayton, OH</p>
+        <p class="entry-date">Exp. May 2027</p>
+      </div>
+      <ul class="bullets">
+        <li>Dean's List, Fall 2023 – Spring 2025</li>
+        <li>Studied abroad in Granada, Spain, May – June 2025</li>
+        <li>President's Merit Scholarship recipient</li>
+      </ul>
+    </div>
+
+    <div class="entry">
+      <div>
+        <p class="entry-org">Victor Senior High School</p>
+        <p class="entry-role">Regents Diploma with Advanced Designation and Honors</p>
+      </div>
+      <div>
+        <p class="entry-loc">Victor, NY</p>
+        <p class="entry-date">June 2023</p>
+      </div>
+      <ul class="bullets">
+        <li>National Honor Society member — GPA 4.0</li>
+        <li>Victor Senior High School Business Honor Society member</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- LEADERSHIP -->
+  <section id="leadership">
+    <div class="sec-head">
+      <span class="sec-code">LDR</span>
+      <h2>Leadership &amp; Involvement</h2>
+    </div>
+
+    <div class="entry">
+      <div>
+        <p class="entry-org">Flyer Angels — University of Dayton</p>
+        <p class="entry-role">Research Analyst</p>
+      </div>
+      <div>
+        <p class="entry-loc">Dayton, OH</p>
+        <p class="entry-date">Apr 2025 – Present</p>
+      </div>
+      <ul class="bullets">
+        <li>Student-run venture fund with approximately $1M in assets under management</li>
+        <li>Conduct industry and market research to evaluate early-stage investment opportunities</li>
+        <li>Analyze business models, revenue streams, and competitive landscapes to support investment theses</li>
+      </ul>
+    </div>
+
+    <div class="entry">
+      <div>
+        <p class="entry-org">Delta Sigma Pi — Epsilon Tau Chapter</p>
+        <p class="entry-role">Vice President of Professional Activities</p>
+      </div>
+      <div>
+        <p class="entry-loc">Dayton, OH</p>
+        <p class="entry-date">Oct 2024 – Present</p>
+      </div>
+      <ul class="bullets">
+        <li>Elected Vice President of Professional Activities in December 2025</li>
+        <li>Engage recruiters and alumni to design and coordinate professional development and networking events, expanding career exposure for members</li>
+      </ul>
+    </div>
+
+    <div class="entry">
+      <div>
+        <p class="entry-org">Beta Gamma Sigma Honor Society — University of Dayton</p>
+        <p class="entry-role">Member</p>
+      </div>
+      <div>
+        <p class="entry-loc">Dayton, OH</p>
+        <p class="entry-date">Aug 2024 – Present</p>
+      </div>
+      <ul class="bullets">
+        <li>Recognized for academic excellence and leadership potential in business studies</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- WORK EXPERIENCE -->
+  <section id="work">
+    <div class="sec-head">
+      <span class="sec-code">WRK</span>
+      <h2>Work Experience</h2>
+    </div>
+
+    <div class="entry">
+      <div>
+        <p class="entry-org">Park and Berkeley Properties, LLC</p>
+        <p class="entry-role">Property Assistant</p>
+      </div>
+      <div>
+        <p class="entry-loc">Rochester, NY</p>
+        <p class="entry-date">May 2024 – Present</p>
+      </div>
+      <ul class="bullets">
+        <li>Manage property-related issues by developing practical solutions that minimize disruptions for management</li>
+        <li>Clean, paint, weed, mulch, demo, and perform light repairs for property upkeep and maintenance</li>
+      </ul>
+    </div>
+
+    <div class="entry">
+      <div>
+        <p class="entry-org">Lake Beverage Corporation</p>
+        <p class="entry-role">Merchandiser</p>
+      </div>
+      <div>
+        <p class="entry-loc">Rochester, NY</p>
+        <p class="entry-date">May 2024 – Jan 2025</p>
+      </div>
+      <ul class="bullets">
+        <li>Strengthened time-management and problem-solving skills coordinating efficient stocking strategies</li>
+        <li>Unloaded beverages from pallets and stocked coolers at local grocery stores and gas stations</li>
+      </ul>
+    </div>
+
+    <div class="entry">
+      <div>
+        <p class="entry-org">O'Connell Electric</p>
+        <p class="entry-role">Warehouse Assistant</p>
+      </div>
+      <div>
+        <p class="entry-loc">Victor, NY</p>
+        <p class="entry-date">May – Aug 2023</p>
+      </div>
+      <ul class="bullets">
+        <li>Delivered materials to job sites, performed property and grounds maintenance, and assisted with various job tasks</li>
+      </ul>
+    </div>
+
+    <div class="entry">
+      <div>
+        <p class="entry-org">Rochester College Storage</p>
+        <p class="entry-role">Warehouse Assistant</p>
+      </div>
+      <div>
+        <p class="entry-loc">Rochester, NY</p>
+        <p class="entry-date">May 2022 – Aug 2024</p>
+      </div>
+      <ul class="bullets">
+        <li>Developed strong attention to detail and record-keeping skills maintaining inventory and storage records</li>
+        <li>Moved furniture and other items to and from college dorms and apartments to storage facilities</li>
+      </ul>
+    </div>
+  </section>
+
+  <footer>
+    <span>FILE: MCCONVILLE, B.P.</span>
+    <span>UPDATED 2026</span>
+  </footer>
+
+</div>
+
+</body>
+</html>
